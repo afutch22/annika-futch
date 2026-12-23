@@ -12,13 +12,23 @@
 </header>
 <main><h1>Lab notes</h1>
 <p class="ink">index</p>
-<div class="two notes"><div class="card " style="--tilt:-0.8deg"><i class="tape c0"></i><small>01</small><h3 style="color:#1f45c4">unfinished experiment</h3>
-<p>Behavioral budget agent. Predictions that nudge behavior.</p>
+<div class="two notes"><div class="card " style="--tilt:-0.8deg"><i class="tape c0"></i><small>01</small><h3 style="color:#1f45c4">now running</h3>
+<p>Thesis follow-up. Early sweeps show failures starting at 1% deletion, with dynamic retraining doing worse than a static model at small deletions. Three experiments with separate controls.</p>
 </div>
-<div class="card " style="--tilt:0.8deg"><i class="tape c1"></i><small>02</small><h3 style="color:#d81b73">margin question</h3>
+<div class="card " style="--tilt:0.8deg"><i class="tape c1"></i><small>02</small><h3 style="color:#d81b73">budget agent</h3>
+<p>FEEBO’s 8-month backtest cut month-total forecast error from about 40% at month start to 18–21% by day 22. Next up is predictions that nudge behavior.</p>
+</div>
+<div class="card " style="--tilt:-0.5deg"><i class="tape c2"></i><small>03</small><h3 style="color:#5f2aa6">research concept</h3>
+<p>Digital Mimic. An AI version of a person built from their digital footprint. Who controls that data, how accurate is it and who could impersonate you?</p>
+</div>
+<div class="card " style="--tilt:0.6deg"><i class="tape c0"></i><small>04</small><h3 style="color:#0c6b49">margin question</h3>
 <p>When do people stop checking?</p>
 </div>
 </div>
-<div class="coffee page-ring" tabindex="0"><img src="img/coffee.png" alt="coffee ring"><span>cold coffee, good idea.<br>you found it ✶</span></div>
+<h2>the other shelf</h2><p class="ink">mine on the left, borrowed on the right. pull one out.</p><div class="shelf"><button type="button" class="book" aria-pressed="false" style="background:#d81b73;color:#fff;height:200px" data-t="Militarization of AI" data-k="essay" data-m="COGS/COMM 291 · Lehigh · 2025 · 17 sources" data-q="War changes the world, and weaponized artificial intelligence changes war." data-l="essays/militarization-of-ai.pdf">Militarization of AI</button><button type="button" class="book" aria-pressed="false" style="background:#5f2aa6;color:#fff;height:222px" data-t="Thinking About Thinking" data-k="honors thesis" data-m="Cognitive Science · Lehigh · 2026" data-q="The metareasoning trigger for retraining is regime-shaped, not magnitude-shaped." data-l="essays/thinking-about-thinking.pdf">Thinking About Thinking</button><button type="button" class="book" aria-pressed="false" style="background:#0c6b49;color:#fff;height:300px" data-t="Strategic Coordination in Luxury Fashion" data-k="honors thesis" data-m="Economics · Lehigh · 2025 · a two-stage game" data-q="Runway collections and shows are the two central pillars of luxury designer fashion." data-l="essays/luxury-fashion-thesis.pdf">Strategic Coordination in Luxury Fashion</button><button type="button" class="book" aria-pressed="false" style="background:#c9b3ff;color:#141014;height:230px" data-t="Build-A-Bear (Career Edition)" data-k="sociology" data-m="SOC 324 · Lehigh · 2026 · concerted cultivation, via Lareau" data-q="They were raising me to be an elite professional - the best candidate for the job." data-l="essays/build-a-bear.pdf">Build-A-Bear (Career Edition)</button><button type="button" class="book" aria-pressed="false" style="background:#1f45c4;color:#fff;height:190px" data-t="Philosophy of Mind" data-k="philosophy" data-m="PHIL/COGS 250 · Lehigh · 2025 · interactivist perception + emergence" data-q="The interactivist model treats perception as a sort of dialogue." data-l="essays/philosophy-of-mind.pdf">Philosophy of Mind</button><span class="gap"></span><button type="button" class="book" aria-pressed="false" style="background:#8c2f1b;color:#fff;height:190px" data-t="Fahrenheit 451" data-k="a favorite" data-m="Ray Bradbury" data-q="" data-l="">Fahrenheit 451</button><button type="button" class="book" aria-pressed="false" style="background:#93a9e8;color:#141014;height:225px" data-t="Parable of the Talents" data-k="a favorite" data-m="Octavia E. Butler" data-q="" data-l="">Parable of the Talents</button><button type="button" class="book" aria-pressed="false" style="background:#fff6cf;color:#141014;height:290px" data-t="It Lasts Forever and Then It’s Over" data-k="a favorite" data-m="Anne de Marcken" data-q="" data-l="">It Lasts Forever and Then It’s Over</button></div><div class="card pulled" style="--tilt:-0.4deg"><i class="tape c2"></i><small id="bk"></small><h3 id="bt"></h3><p id="bm"></p><p><em id="bq"></em></p><a id="bl" target="_blank" hidden>read the paper →</a> <a id="bl2" href="essays/functionalism.pdf" target="_blank" hidden>+ the functionalism paper →</a></div><script>
+var bs=document.querySelectorAll('.book');
+function pull(b){bs.forEach(x=>x.setAttribute('aria-pressed',x===b));var d=b.dataset;bk.textContent=d.k;bt.textContent=d.t;bm.textContent=d.m;bq.textContent=d.q?'“'+d.q+'”':'';bl.hidden=!d.l;if(d.l)bl.href=d.l;bl2.hidden=d.t!=='Philosophy of Mind'}
+bs.forEach(b=>b.onclick=b.onfocus=b.onmouseenter=()=>pull(b));pull(bs[0]);
+</script><div class="coffee page-ring" tabindex="0"><img src="img/coffee.png" alt="coffee ring"><span>cold coffee, good idea.<br>you found it ✶</span></div>
 </main>
 </body></html>
