@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contact · Annika Futch</title><link rel="stylesheet" href="style.css"></head>
+<title>Contact · Annika Futch</title><link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/courier-prime-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/reenie-beanie-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/nothing-you-could-do-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"></head>
 <body class=""><a class="skip" href="#main">skip to content</a>
 <div class="decor" aria-hidden="true"><svg class="star big b1" style="width:520px;height:520px;" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#ece6ff" points="50.0,0.0 56.9,33.4 85.4,14.6 66.6,43.1 100.0,50.0 66.6,56.9 85.4,85.4 56.9,66.6 50.0,100.0 43.1,66.6 14.6,85.4 33.4,56.9 0.0,50.0 33.4,43.1 14.6,14.6 43.1,33.4"/></svg><svg class="star big b2" style="width:460px;height:460px;" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#ffe6f1" points="50.0,0.0 62.9,32.2 97.6,34.5 70.9,56.8 79.4,90.5 50.0,72.0 20.6,90.5 29.1,56.8 2.4,34.5 37.1,32.2"/></svg><svg class="star tiny t1" style="width:20px;height:20px;" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#f6d44d" points="50.0,0.0 62.9,32.2 97.6,34.5 70.9,56.8 79.4,90.5 50.0,72.0 20.6,90.5 29.1,56.8 2.4,34.5 37.1,32.2"/></svg><svg class="star tiny t2" style="width:18px;height:18px;" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#e66aa4" points="50.0,0.0 62.9,32.2 97.6,34.5 70.9,56.8 79.4,90.5 50.0,72.0 20.6,90.5 29.1,56.8 2.4,34.5 37.1,32.2"/></svg><svg class="star tiny t3" style="width:14px;height:14px;" viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#5b78d8" points="50.0,0.0 58.5,41.5 100.0,50.0 58.5,58.5 50.0,100.0 41.5,58.5 0.0,50.0 41.5,41.5"/></svg></div>
 <header><a class="logo" href="index.html">annika futch</a>
@@ -12,7 +12,7 @@
 </nav>
 </header>
 
-<main id="main" tabindex="-1"><h1>Say <mark>hello</mark></h1>
+<main id="main" tabindex="-1"><h1>Say <mark>Hello</mark></h1>
 <div class="two contact"><div class="card " style="--tilt:-0.8deg"><i class="tape c0"></i><h2 class="pen" style="color:#1f45c4">the easy way</h2>
 <p><a href="https://www.linkedin.com/in/annika-futch/" target="_blank" rel="noopener">find me on LinkedIn →</a>
 </p>
@@ -25,7 +25,17 @@
 <noscript><p>Turn on JavaScript to see the email, or use LinkedIn.</p>
 </noscript></div>
 </div>
-<script>
+<div class="card post" style="--tilt:0.3deg"><i class="tape c4"></i><h2 class="pen" style="color:#5f2aa6">send a message by carrier pigeon</h2>
+<div class="coop"><svg class="pigeon" viewBox="0 0 160 120" aria-hidden="true"><g class="tail"><path d="M30 70L4 60l6 14-8 8 34 2z" fill="#6f7894"/></g><ellipse cx="68" cy="74" rx="42" ry="28" fill="#9aa5c4"/><path d="M88 62c2-22 12-36 27-36s22 12 18 26c-4 16-18 30-32 34z" fill="#9aa5c4"/><path d="M92 62c10 6 26 4 38-6-4 14-16 26-29 29z" fill="#5f2aa6" opacity=".55"/><path d="M94 70c10 5 20 3 29-4-5 9-12 16-21 19z" fill="#0c6b49" opacity=".55"/><g class="wing"><path d="M44 62c14-10 40-8 52 6-12 18-40 22-62 8z" fill="#7b86a8"/><path d="M48 74l30 6M52 68l34 6" stroke="#4d5677" stroke-width="3" fill="none"/></g><circle cx="120" cy="40" r="4.5" fill="#141014"/><circle cx="121.5" cy="38.5" r="1.4" fill="#fff"/><path d="M132 42l20 6-21 5z" fill="#e8a13a"/><ellipse cx="131" cy="43" rx="5" ry="3.5" fill="#fff"/><g class="legs" stroke="#d81b73" stroke-width="3.5" fill="none"><path d="M62 100v14m-8 0h15M84 98v16m-8 0h15"/></g><g class="letter"><rect x="104" y="72" width="34" height="23" fill="#fff" stroke="#141014" stroke-width="1.5"/><path d="M104 72l17 13 17-13" fill="none" stroke="#141014" stroke-width="1.5"/><circle cx="121" cy="85" r="4" fill="#d81b73"/></g></svg><form id="pf" novalidate>
+<label for="pn">your name</label><input id="pn" name="name" autocomplete="name" required>
+<label for="pe">your email</label><input id="pe" name="email" type="email" autocomplete="email" required>
+<label for="pm">your message</label><textarea id="pm" name="message" rows="5" required></textarea>
+<input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="fine" id="pfine"></p>
+<button type="submit">release the pigeon →</button></form></div>
+<p id="ps" role="status"></p>
+</div>
+<script src="js/pigeon.js"></script><script>
 b1.onclick=()=>{b1.hidden=true;b2.hidden=false;b2.focus()};
 b2.onclick=()=>{const e=['annikafutch','gmail.com'].join('@'),a=document.createElement('a');a.href='mailto:'+e;a.textContent=e;b2.hidden=true;mail.append(a);mail.hidden=false;a.focus()};
 </script><button type="button" class="coffee page-ring" aria-label="Coffee ring easter egg: cold coffee, good idea. You found it."><img src="img/coffee.png" alt=""><span aria-hidden="true">cold coffee, good idea.<br>you found it ✶</span></button></main>
@@ -41,4 +51,4 @@ b2.onclick=()=>{const e=['annikafutch','gmail.com'].join('@'),a=document.createE
 </ul>
 </nav>
 </footer>
-<script src="js/ui.js" defer></script></body></html>
+<script src="js/ui.js" defer></script><div class="sprinkle" aria-hidden="true"><img class="bit l" src="img/bit-1.webp" alt="" style="top:9%;--r:-9deg"><img class="bit r" src="img/bit-2.webp" alt="" style="top:22%;--r:4deg"><img class="bit l" src="img/bit-3.webp" alt="" style="top:41%;--r:17deg"><img class="bit r" src="img/bit-4.webp" alt="" style="top:56%;--r:30deg"><img class="bit l" src="img/bit-1.webp" alt="" style="top:73%;--r:-27deg"><img class="bit r" src="img/bit-2.webp" alt="" style="top:89%;--r:-14deg"></div></body></html>
