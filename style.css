@@ -183,3 +183,35 @@ body:not(.casepage):not(.home) .sprinkle{--col:1000px}
 .metrics b{font-size:27px;white-space:nowrap}
 #pf button{font:700 15px Type,monospace;color:#141014;background:#fff;border:2px solid #5f2aa6;box-shadow:3px 3px 0 #c9b3ff;padding:10px 18px;min-height:44px;cursor:pointer}
 #pf button:disabled{opacity:.6;cursor:default}
+
+/* v4 */
+.c3{background:#ffd23f}.c4{background:#9ed9bd}.c5{background:#ffae8c}
+.question,.lead{max-width:none}
+p,dd,h2,h3,.question,.lead{text-wrap:pretty}
+/* every section spans the same width; the margin note sits beside its heading */
+.step{grid-template-columns:30px minmax(0,1fr)}
+.step>.content{grid-column:2}
+.step>.margin{position:absolute;right:0;top:0;max-width:56%;text-align:right;transform:rotate(1.5deg);transform-origin:right center}
+.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.four .card{padding:26px 24px;font-size:15px}
+.receipt{margin:8px 0 48px;padding:30px 32px}
+.receipt dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.receipt .ink{margin-bottom:0}
+.learned .two{margin:0;gap:28px}.learned .two p{margin:0}.learned{margin-bottom:30px}
+.pigeon{position:relative;width:100%;aspect-ratio:780/705}
+.pigeon img{position:absolute;inset:0;width:100%;height:100%}
+.coop{grid-template-columns:260px minmax(0,1fr)}
+.fly .wing{animation:flap .2s ease-in-out infinite alternate;transform-origin:42% 58%}
+@keyframes flap{from{transform:rotate(0)}to{transform:rotate(38deg)}}
+.bit,.casepage .bit,.home .bit{width:min(var(--w),clamp(44px,calc(var(--gut) + 4px),150px))}
+@media(max-width:1000px){.receipt dl{grid-template-columns:repeat(2,minmax(0,1fr))}.step>.margin{position:static;grid-column:2;max-width:none;text-align:left;margin-top:8px}}
+@media(max-width:760px){.bit{width:calc(var(--w) * .38)!important}.receipt dl,.learned .two{grid-template-columns:minmax(0,1fr)}.receipt{padding:26px 18px}.coop{grid-template-columns:minmax(0,1fr)}.pigeon{max-width:220px;margin:0 auto}}
+@media(max-width:480px){.four{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.fly .wing{animation:none}}
+@media(max-width:1180px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.metrics{grid-template-columns:minmax(0,1fr)}}
+.case>.spine>.curve~.next,.spine:has(.curve)>.next{margin-left:0}
+@media(max-width:1180px){.step>.margin{max-width:46%}}
+
+.fine{font-size:11px;line-height:1.5;color:#55505c}
+#ps{font-size:22px}

@@ -17,7 +17,9 @@ f.addEventListener('submit',function(e){
   var bad=fields.filter(invalid);
   fields.forEach(function(el){el.setAttribute('aria-invalid',invalid(el))});
   if(bad.length){
-    status.textContent='The pigeon needs '+bad.map(function(el){return el.type==='email'?'a working email':'your '+el.name}).join(', ')+'.';
+    var need=bad.map(function(el){return el.type==='email'?'a working email':'your '+el.name});
+    var list=need.length>2 ? need.slice(0,-1).join(', ')+', and '+need[need.length-1] : need.join(' and ');
+    status.textContent='The pigeon needs '+list+'.';
     bad[0].focus(); return;
   }
   var name=fields[0].value.trim(), mail=fields[1].value.trim(), msg=fields[2].value.trim();
