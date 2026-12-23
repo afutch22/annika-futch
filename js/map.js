@@ -115,7 +115,7 @@ class Component extends DCLogic {
     var line = cur.kind === 'cat'
       ? ((self.imp[cur.id] !== undefined ? 'Importance ' + self.imp[cur.id] + '/10 · flexibility ' + self.flex[cur.id].toFixed(1) + '. ' : 'No weights in the KB yet. ') + (cur.kw ? cur.kw + ' keywords file into it.' : 'Filed from history or by hand.'))
       : cur.kind === 'pred'
-        ? ((this.adj[cur.id] || []).length + ' links. ' + (cur.id === 'nudge_cut_category/3' ? 'Near or over budget × a flexible category = a suggested cut.' : cur.id.indexOf('_fact') !== -1 ? 'A ground fact the pipeline writes each month.' : 'A rule, proved by backward chaining.'))
+        ? ((this.adj[cur.id] || []).length + ((this.adj[cur.id] || []).length === 1 ? ' link. ' : ' links. ') + (cur.id === 'nudge_cut_category/3' ? 'Near or over budget × a flexible category = a suggested cut.' : cur.id.indexOf('_fact') !== -1 ? 'A ground fact the pipeline writes each month.' : 'A rule, proved by backward chaining.'))
         : N.filter(function (x) { return x.kind === 'cat' && x.bucket === cur.bucket; }).length + ' categories roll up here.';
     function seg(on) { return 'height: 30px; padding: 0 10px; margin-left: -1.5px; border: 1.5px solid #1f45c4; font-family: Courier Prime, monospace; font-weight: 700; font-size: 10px; letter-spacing: 2px; ' + (on ? 'background: #1f45c4; color: #FFFFFF;' : 'background: #FFFFFF; color: #1f45c4;'); }
     return {
@@ -138,17 +138,21 @@ p1.setAttribute('stroke','#d8d3e0'); p1.setAttribute('fill','none'); p2.setAttri
 var v=c.renderVals();
 var head=el('div','head'), count=el('div','',head), modes=el('div','modes',head);
 var mb=v.modes.map(function(m,i){var b=el('button','',modes); b.type='button'; b.textContent=m.label; b.onclick=function(){c.renderVals().modes[i].pick()}; return b});
-var nb=v.nodes.map(function(n,i){var b=el('button','n'), l=el('span','lab'); b.type='button'; l.textContent=n.label; b.onclick=b.onfocus=b.onmouseenter=function(){c.renderVals().nodes[i].pick()}; return [b,l]});
+var paused=matchMedia('(prefers-reduced-motion: reduce)').matches, seen=false;
+function run(){ if(!paused&&seen){if(!c.timer)c.componentDidMount()}else{clearInterval(c.timer);c.timer=null} }
+var pb=el('button','pause',modes); pb.type='button';
+function label(){pb.textContent=paused?'PLAY MOTION':'PAUSE MOTION'} label();
+pb.onclick=function(){paused=!paused;label();run()};
+var nb=v.nodes.map(function(n,i){var b=el('button','n'), l=el('span','lab'); b.type='button'; l.textContent=n.label; b.onclick=b.onfocus=b.onmouseenter=function(){c.renderVals().nodes[i].pick()}; b.tabIndex=-1; b.onkeydown=function(e){var d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(!d)return; e.preventDefault(); nb[(i+d+nb.length)%nb.length][0].focus()}; return [b,l]});
 var info=el('div','info'), k=el('small','',info), nm=el('b','',info), ln=el('p','',info);
 var key=el('div','key'); v.legend.forEach(function(x){var s=el('span','',key); el('i','',s).style.cssText=x.sw; s.appendChild(document.createTextNode(x.t))});
-c.draw=function(){var v=c.renderVals(); p1.setAttribute('d',v.edges); p2.setAttribute('d',v.hot); p2.setAttribute('stroke',v.hotColor);
+c.draw=function(){var v=c.renderVals(); nb.forEach(function(p,i){p[0].tabIndex=c.nodes[i].id===c.state.sel?0:-1}); p1.setAttribute('d',v.edges); p2.setAttribute('d',v.hot); p2.setAttribute('stroke',v.hotColor);
  count.textContent=v.counts;
  v.modes.forEach(function(m,i){mb[i].setAttribute('aria-pressed',m.pressed)});
  v.nodes.forEach(function(n,i){var b=nb[i][0],l=nb[i][1]; b.style.cssText=n.style; b.setAttribute('aria-label',n.aria); l.style.cssText=n.labStyle; l.hidden=!n.showLab});
  info.style.borderColor=k.style.color=v.infoColor; k.textContent=v.infoKind; nm.textContent=v.infoName; ln.textContent=v.infoLine};
 c.draw();
-function fit(){var s=Math.max(.52,box.clientWidth/1152); stage.style.transform='scale('+s+')'; box.style.height=(540*s+4)+'px'}
+function fit(){var s=Math.max(.74,box.clientWidth/1152); stage.style.transform='scale('+s+')'; box.style.height=(540*s+4)+'px'}
 addEventListener('resize',fit); fit();
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!c.timer)c.componentDidMount()}else{clearInterval(c.timer);c.timer=null}}).observe(box)}
+new IntersectionObserver(function(e){seen=e[0].isIntersecting;run()}).observe(box);
 })();
