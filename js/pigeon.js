@@ -1,7 +1,7 @@
 // Carrier pigeon contact form.
 // Paste a Web3Forms access key between the quotes to have messages emailed straight to you.
 // (The key is meant to be public. It only lets people send mail to the address that owns it.)
-var PIGEON_KEY = '';
+var PIGEON_KEY = 'ab2b390c-7679-4d82-be69-08e354d10e70';
 
 (function(){
 var f=document.getElementById('pf'); if(!f) return;
