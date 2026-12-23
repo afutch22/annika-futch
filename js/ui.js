@@ -50,3 +50,38 @@ window.addEventListener('load',place);
 window.addEventListener('resize',function(){clearTimeout(timer);timer=setTimeout(place,150)});
 if(document.fonts) document.fonts.ready.then(place);
 })();
+// Coffee stains: a mug ring hanging off one edge and small splashes, never on a link, button, or field.
+(function(){
+var items=[].slice.call(document.querySelectorAll('.stains > *')); if(!items.length) return;
+function hits(a,list,pad){return list.some(function(q){return q.width&&a.left<q.right-pad&&a.right>q.left+pad&&a.top<q.bottom-pad&&a.bottom>q.top+pad})}
+function boxes(sel){return [].map.call(document.querySelectorAll(sel),function(e){return e.getBoundingClientRect()})}
+function words(){
+  var out=[], w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT), t, r=document.createRange();
+  while((t=w.nextNode())){ if(!t.textContent.trim()||t.parentElement.closest('.sr,dialog'))continue; r.selectNodeContents(t); out.push.apply(out,r.getClientRects()) }
+  return out;
+}
+function place(){
+  items.forEach(function(e){e.style.display='none'});
+  var H=document.body.getBoundingClientRect().height, W=document.documentElement.clientWidth;
+  var text=words(), busy=boxes('header,a,button:not(.mug),input,textarea,.art,.pigeon,figure,.chart'), taken=boxes('.bit').filter(function(q){return q.width});
+  items.forEach(function(e){
+    e.style.display='';
+    var mug=e.classList.contains('mug'), w=e.offsetWidth, h=e.offsetHeight||w, want=H*e.dataset.at-h/2, done=false;
+    var edge=mug?-w*0.38:14, sides=[e.dataset.side, e.dataset.side==='l'?'r':'l'];
+    for(var pass=0;pass<2&&!done;pass++) for(var k=0;k<60&&!done;k++){
+      var y=want+(k%2?1:-1)*Math.ceil(k/2)*30;
+      if(y<90||y+h>H-10) continue;
+      for(var s=0;s<2&&!done;s++){
+        e.style.top=y+'px'; e.style.left=(sides[s]==='l'?edge:W-w-edge)+'px';
+        var a=e.getBoundingClientRect(), core={left:a.left+w*.08,right:a.right-w*.08,top:a.top+h*.08,bottom:a.bottom-h*.08};
+        done=!hits(core,busy,2)&&!hits(core,taken,6)&&(mug&&pass?true:!hits(core,text,6));
+      }
+    }
+    if(done) taken.push(e.getBoundingClientRect()); else e.style.display='none';
+  });
+}
+var timer;
+window.addEventListener('load',function(){setTimeout(place,60)});
+window.addEventListener('resize',function(){clearTimeout(timer);timer=setTimeout(place,220)});
+if(document.fonts) document.fonts.ready.then(function(){setTimeout(place,60)});
+})();

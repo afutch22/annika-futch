@@ -215,3 +215,15 @@ p,dd,h2,h3,.question,.lead{text-wrap:pretty}
 
 .fine{font-size:11px;line-height:1.5;color:#55505c}
 #ps{font-size:22px}
+h1 mark{background:linear-gradient(transparent 68%,color-mix(in srgb,var(--hl,#ff9ccb) 42%,transparent) 68% 92%,transparent 92%)}
+.stains{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+button.coffee.mug{position:absolute;width:clamp(200px,20vw,290px);z-index:2;pointer-events:auto;mix-blend-mode:multiply;opacity:.9}
+button.coffee.mug img{width:100%;display:block;mix-blend-mode:normal}
+button.coffee.mug:hover,button.coffee.mug:focus{mix-blend-mode:normal;opacity:1}
+.mug span{left:25%;top:40%}
+.splat{position:absolute;width:var(--w);rotate:var(--r);z-index:2;mix-blend-mode:multiply;opacity:.85}
+@media(max-width:760px){button.coffee.mug{width:130px}.splat{width:calc(var(--w) * .55)}}
+.coop{grid-template-columns:160px minmax(0,1fr);gap:26px}
+.fine{font-size:11px}
+@media(min-width:1000px){.fine{white-space:nowrap}}
+@media(max-width:760px){.coop{grid-template-columns:minmax(0,1fr)}.pigeon{max-width:130px}}
