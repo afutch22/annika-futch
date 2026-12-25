@@ -38,6 +38,15 @@ document.querySelectorAll('.pick').forEach(a=>['mouseenter','focus'].forEach(ev=
  document.querySelectorAll('.pick').forEach(x=>x.classList.toggle('on',x===a));
  rn.textContent=a.dataset.name; rt.textContent=a.dataset.text; rl.href=a.getAttribute('href');})));
 document.querySelector('.pick').classList.add('on');
+// Rest the mouse on a case study for 5 seconds and it opens. Moving away or pressing Esc cancels.
+let wait,held;
+const stop=()=>{clearTimeout(wait); if(held) held.classList.remove('going'); held=null};
+document.querySelectorAll('.pick').forEach(a=>{
+ a.addEventListener('pointerenter',e=>{ if(e.pointerType!=='mouse') return; stop(); held=a; a.classList.add('going'); wait=setTimeout(()=>{location.href=a.getAttribute('href')},5000) });
+ a.addEventListener('pointerleave',stop); a.addEventListener('click',stop);
+});
+addEventListener('keydown',e=>{ if(e.key==='Escape') stop() });
+addEventListener('pagehide',stop); addEventListener('pageshow',stop);
 </script></main>
 
 <script src="js/ui.js" defer></script><div class="sprinkle" aria-hidden="true"><img class="bit r" src="img/bit-3.webp" alt="" style="top:14%;--w:135px;--r:-35deg"><img class="bit l" src="img/bit-4.webp" alt="" style="top:48%;--w:64px;--r:-22deg"><img class="bit r" src="img/bit-1.webp" alt="" style="top:80%;--w:100px;--r:-9deg"></div><div class="stains"><button type="button" class="coffee mug" data-at="0.82" data-side="l" aria-label="Coffee ring easter egg: cold coffee, good idea. You found it."><img src="img/ring-1.webp" alt=""><span aria-hidden="true">cold coffee, good idea.<br>you found it ✶</span></button><img class="splat" src="img/splat-1.webp" alt="" data-at="0.12" data-side="r" style="--w:62px;--r:0deg"><img class="splat" src="img/splat-2.webp" alt="" data-at="0.47" data-side="l" style="--w:44px;--r:137deg"><img class="splat" src="img/splat-3.webp" alt="" data-at="0.93" data-side="r" style="--w:76px;--r:274deg"></div></body></html>

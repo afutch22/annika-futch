@@ -227,3 +227,10 @@ button.coffee.mug:hover,button.coffee.mug:focus{mix-blend-mode:normal;opacity:1}
 .fine{font-size:11px}
 @media(min-width:1000px){.fine{white-space:nowrap}}
 @media(max-width:760px){.coop{grid-template-columns:minmax(0,1fr)}.pigeon{max-width:130px}}
+.pick.going .card::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--g);transform-origin:left;animation:hold 5s linear forwards}
+@keyframes hold{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.brain,.network{width:120px;top:20px}.brain{left:3%}.network{right:3%}
+.arrow.art,.sparkles{width:95px;top:270px}.arrow.art{left:2%}.sparkles{right:2%}
+.redstar,.holostar{width:64px;top:300px}.redstar{left:14%}.holostar{right:14%}
+.supply{width:140px;left:3%;right:auto;bottom:20px}.sketch{width:130px;left:auto;right:15%;bottom:20px}.tree{width:130px;right:3%;bottom:20px}
+.pickme{left:5%}
